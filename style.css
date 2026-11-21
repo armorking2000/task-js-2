@@ -101,4 +101,139 @@ h1 {
 .info {
   display: flex;
   flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.875rem 0.875rem 0;
+}
+.info p {
+  font-size: 0.625rem;
+  color: #2f4a3a;
+  font-weight: bold;
+}
+.info small {
+  font-size: 0.75rem;
+  color: #7a7a7a;
+}
+
+/* footer */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  padding: 0.875rem;
+  margin-top: auto;
+}
+.footer p {
+  font-size: 1.125rem;
+  font-weight: bold;
+}
+.add-button {
+  background: #2f4a3a;
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  padding: 8px 0.75rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  text-transform: capitalize;
+  transition: background 0.2s;
+}
+.add-button:hover {
+  background: #3d5f4b;
+}
+
+/* counter (+ / −) داخل footer */
+.footer .counter {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.footer .counter span {
+  min-width: 0.75rem;
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.875rem;
+}
+.footer .minus-button,
+.footer .plus-button {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: none;
+  border-radius: 0.375rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+
+/* cart */
+#cart {
+  margin-top: 2.5rem;
+  background: white;
+  border: 1px solid #ece6e1;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+.cart-top {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.cart-top h2 {
+  font-size: 1.5rem;
+}
+.cart-top span {
+  color: #7a7a7a;
+  font-weight: normal;
+}
+.clear-btn {
+  background: none;
+  border: 1px solid #ece6e1;
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.empty-message {
+  display: flex;
+  justify-content: center;
+  border: 1px dashed #ece6e1;
+  border-radius: 8px;
+  padding: 28px;
+}
+.empty-message img {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr 6.25rem 5.7rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #ece6e1;
+}
+.cart-item span:nth-child(2) {
+  text-align: center;
+  font-weight: bold;
+}
+.remove-btn {
+  background: none;
+  border: none;
+  color: #c0392b;
+  font-size: 0.75rem;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.subtotal-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  text-transform: capitalize;
 }

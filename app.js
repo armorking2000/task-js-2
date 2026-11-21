@@ -123,6 +123,8 @@ cartList.className = "cart-list";
 
 const subtotalRow = document.createElement("div");
 subtotalRow.className = "subtotal-row";
+subtotalRow.hidden = true
+
 const subtotalLabel = document.createElement("span");
 subtotalLabel.textContent = "subtotal";
 const subtotalValue = document.createElement("strong");
@@ -164,8 +166,6 @@ function createImageWrap(product) {
   }
   return imageWrap;
 }
-
-//ساخت info برای card
 
 function creatCardInfo(product) {
   const info = document.createElement("div");
@@ -244,8 +244,8 @@ function createdCardItem(product) {
   const removeButton = document.createElement("button");
   removeButton.className = "remove-btn";
   removeButton.textContent = "remove";
-  cartItem.append(cartItemName, cartItemQty, cartItemPrice, removeButton);
-  return { cartItem, cartItemQty, cartItemPrice, removeButton };
+  cartItem.append(cartItemName, cartItemPrice, removeButton);
+return { cartItem, cartItemPrice, removeButton };
 }
 
 for (const product of products) {
@@ -263,8 +263,7 @@ for (const product of products) {
     plusButton,
     plus,
   } = createdCardFooter(product);
-  const { cartItem, cartItemQty, cartItemPrice, removeButton } =
-    createdCardItem(product);
+  const { cartItem, cartItemPrice, removeButton } = createdCardItem(product);
 
   card.append(imageWrap, info, footer);
   productsSection.appendChild(card);
@@ -276,7 +275,6 @@ for (const product of products) {
     addButton.hidden = qty > 0;
     counter.hidden = qty === 0;
     counterValue.textContent = qty;
-    cartItemQty.textContent = `${qty}`;
     cartItemPrice.textContent = `$${qty * price}`;
     cartItem.hidden = qty === 0;
   }
