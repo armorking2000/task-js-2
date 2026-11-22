@@ -136,6 +136,7 @@ cartSection.append(cartLabel, cartTop, emptyMessage, cartList, subtotalRow);
 main.append(mainLabel, mainTitle, productCount, productsSection, cartSection);
 document.body.append(header, main);
 
+// counter and price
 function updateCart() {
   let totalCount = 0;
   let totalPrice = 0;
@@ -148,7 +149,7 @@ function updateCart() {
   subtotalValue.textContent = `$${totalPrice}`;
   emptyMessage.hidden = totalCount > 0;
 }
-
+// create image
 function createImageWrap(product) {
   const imageWrap = document.createElement("div");
   imageWrap.className = "image-wrap";
@@ -166,7 +167,7 @@ function createImageWrap(product) {
   }
   return imageWrap;
 }
-
+// card info
 function creatCardInfo(product) {
   const info = document.createElement("div");
   info.className = "info";
@@ -184,6 +185,7 @@ function creatCardInfo(product) {
   return info;
 }
 
+//create 
 function createdCardFooter(product) {
   const footer = document.createElement("div");
   footer.className = "footer";
@@ -229,7 +231,7 @@ function createdCardFooter(product) {
     plus,
   };
 }
-
+// shopping card
 function createdCardItem(product) {
   const cartItem = document.createElement("div");
   cartItem.className = "cart-item";
@@ -269,6 +271,7 @@ for (const product of products) {
   productsSection.appendChild(card);
   cartList.appendChild(cartItem);
 
+  // render
   function render() {
     const qty = product.qty;
     const price = product.price;
@@ -280,24 +283,28 @@ for (const product of products) {
   }
   product.render = render;
 
+  //add to cart
   addButton.addEventListener("click", () => {
     product.qty = 1;
     render();
     updateCart();
   });
 
+  //minus button
   minusButton.addEventListener("click", () => {
     product.qty--;
     render();
     updateCart();
   });
 
+  //plus button
   plusButton.addEventListener("click", () => {
     product.qty++;
     render();
     updateCart();
   });
 
+  //remove button
   removeButton.addEventListener("click", () => {
     product.qty = 0;
     render();
@@ -305,6 +312,7 @@ for (const product of products) {
   });
 }
 
+//clear all button
 clearButton.addEventListener("click", () => {
   for (const p of products) {
     p.qty = 0;
