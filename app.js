@@ -1,50 +1,7 @@
 import { products } from "./products.js";
 import { saveCart , loadCart , saveTab , loadTab } from "./storage.js";
 
-const products = [
-  {
-    id: "M958vbecereAYmt5",
-    badge: "POPULAR",
-    category: "AUDIO",
-    name: "Wireless Headphones",
-    description: "Rich sound, all-day comfort.",
-    price: 50,
-    image: "./assets/headphone.jpg",
-    qty: 0,
-  },
-  {
-    id: "L76S1JHIezpZ7N06",
-    badge: "NEW",
-    category: "FOOTWEAR",
-    name: "Everyday Sneakers",
-    description: "Fresh steps, effortless style.",
-    price: 80,
-    image: "./assets/sneakers.jpg",
-    qty: 0,
-  },
-  {
-    id: "ondMUj83xDoJNdwF",
-    badge: "",
-    category: "ACCESSORIES",
-    name: "Classic Wristwatch",
-    description: "Timeless looks for every day.",
-    price: 120,
-    image: "./assets/classic.jpg",
-    qty: 0,
-  },
-  {
-    id: "GQCtGKt2FAqPsXcq",
-    badge: "",
-    category: "LIFESTYLE",
-    name: "Urban Backpack",
-    description: "Made for wherever you go.",
-    price: 35,
-    image: "./assets/backpack.jpg",
-    qty: 0,
-  },
-];
-
-// ساخت header
+// create header
 const header = document.createElement("header");
 
 const logoStart = document.createElement("span");
@@ -72,7 +29,7 @@ headerCart.append(headerCartText, headerCartBadge);
 
 header.append(logo, headerCart);
 
-// ساخت main
+// create main
 const main = document.createElement("main");
 main.id = "main";
 
@@ -90,7 +47,7 @@ productCount.textContent = `${products.length} products`;
 const productsSection = document.createElement("section");
 productsSection.id = "products";
 
-// ساخت cart
+// create cart
 const cartSection = document.createElement("section");
 cartSection.id = "cart";
 
@@ -151,6 +108,7 @@ function updateCart() {
   cartTitleCount.textContent = `(${totalCount})`;
   subtotalValue.textContent = `$${totalPrice}`;
   emptyMessage.hidden = totalCount > 0;
+  saveCart(products)
 }
 // create image
 function createImageWrap(product) {
