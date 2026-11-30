@@ -1,3 +1,6 @@
+import { products } from "./products.js";
+import { saveCart , loadCart , saveTab , loadTab } from "./storage.js";
+
 const products = [
   {
     id: "M958vbecereAYmt5",
