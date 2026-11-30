@@ -62,10 +62,31 @@ images.src = product.images[0];
 images.alt = product.name;
 
 const buttons = product.images.map((src, index) => {
-  const thumb = document.createElement("img");
+  const thumb = document.createElement("button");
   thumb.className = "thumb";
   thumb.classList.toggle("selected", index === 0);
-  
-});
 
-document.body.append(header, nav);
+  thumb.addEventListener("click", () => {
+    images.src = src;
+    buttons.forEach((button) => {
+      button.classList.toggle("selected", button === thumb);
+    });
+  });
+  return thumb;
+});
+thumbs.append(...buttons);
+gallery.append(thumbs, images);
+
+const action = document.createElement("div");
+action.className = "action";
+
+let quantity;
+if (product.qty > 0) {
+  quantity = product.qty;
+} else {
+  quantity = 1;
+}
+
+
+
+document.body.append(header, nav, gallery);
