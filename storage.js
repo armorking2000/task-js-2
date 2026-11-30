@@ -29,3 +29,12 @@ export function replaceCart(products) {
     }
   });
 }
+
+const TAB_KEY = "description";
+
+export function saveTab(index) {
+  localStorage.setItem(TAB_KEY, index);
+}
+export function loadTab() {
+  return Number(localStorage.getItem(TAB_KEY)) || 0;
+}
