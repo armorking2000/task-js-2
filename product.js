@@ -83,9 +83,39 @@ action.className = "action";
 let quantity;
 if (product.qty > 0) {
   quantity = product.qty;
+  saveCart(product)
 } else {
   quantity = 1;
 }
+
+const quantityBox = document.createElement("div");
+quantityBox.className = "quantity-box";
+
+const minus = document.createElement("button");
+minus.className = "minus-btn";
+
+const minusImg = document.createElement("img");
+minusImg.src = "./assets/icons/minus.svg";
+
+const number = document.createElement("span");
+
+const plus = document.createElement("button");
+plus.className = "plus-btn";
+
+const plusImg = document.createElement("img");
+plusImg.src = "assets/icons/plus.svg";
+
+minus.addEventListener("click", () => {
+  if (quantity > 0) {
+    number.textContent = quantity;
+    quantity--;
+  }
+});
+
+plus.addEventListener("click", () => {
+  number.textContent = quantity;
+  quantity++;
+});
 
 
 

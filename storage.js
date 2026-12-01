@@ -23,9 +23,9 @@ export function loadCart() {
 
 export function replaceCart(products) {
   loadCart().forEach(({ id, qty }) => {
-    const product = products.find((p) => p.id === 0);
+    const product = products.find((p) => p.id === id);
     if (product) {
-      p.qty = qty;
+      product.qty = qty;
     }
   });
 }

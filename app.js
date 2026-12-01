@@ -1,5 +1,5 @@
 import { products } from "./products.js";
-import { saveCart , loadCart , saveTab , loadTab } from "./storage.js";
+import { saveCart, loadCart, saveTab, loadTab } from "./storage.js";
 
 // create header
 const header = document.createElement("header");
@@ -83,7 +83,7 @@ cartList.className = "cart-list";
 
 const subtotalRow = document.createElement("div");
 subtotalRow.className = "subtotal-row";
-subtotalRow.hidden = true
+subtotalRow.hidden = true;
 
 const subtotalLabel = document.createElement("span");
 subtotalLabel.textContent = "subtotal";
@@ -108,7 +108,7 @@ function updateCart() {
   cartTitleCount.textContent = `(${totalCount})`;
   subtotalValue.textContent = `$${totalPrice}`;
   emptyMessage.hidden = totalCount > 0;
-  saveCart(products)
+  saveCart(products);
 }
 // create image
 function createImageWrap(product) {
@@ -146,7 +146,7 @@ function creatCardInfo(product) {
   return info;
 }
 
-//create 
+//create
 function createdCardFooter(product) {
   const footer = document.createElement("div");
   footer.className = "footer";
@@ -208,7 +208,7 @@ function createdCardItem(product) {
   removeButton.className = "remove-btn";
   removeButton.textContent = "remove";
   cartItem.append(cartItemName, cartItemPrice, removeButton);
-return { cartItem, cartItemPrice, removeButton };
+  return { cartItem, cartItemPrice, removeButton };
 }
 
 for (const product of products) {
