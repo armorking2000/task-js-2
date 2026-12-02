@@ -97,7 +97,7 @@ main.append(mainLabel, mainTitle, productCount, productsSection, cartSection);
 document.body.append(header, main);
 
 // counter and price
-function updateCart() {
+export function updateCart() {
   let totalCount = 0;
   let totalPrice = 0;
   for (const p of products) {
@@ -193,7 +193,7 @@ function createdCardFooter(product) {
   };
 }
 // shopping card
-function createdCardItem(product) {
+export function createdCardItem(product) {
   const cartItem = document.createElement("div");
   cartItem.className = "cart-item";
   cartItem.hidden = true;
@@ -214,8 +214,14 @@ function createdCardItem(product) {
 for (const product of products) {
   const card = document.createElement("section");
   card.className = "card";
+
+  const link = document.createElement("a");
+  link.className = "link-tag";
+  link.href = `product.html?id=${product.id}`;
+
   const imageWrap = createImageWrap(product);
   const info = creatCardInfo(product);
+
   const {
     footer,
     addButton,
@@ -228,7 +234,8 @@ for (const product of products) {
   } = createdCardFooter(product);
   const { cartItem, cartItemPrice, removeButton } = createdCardItem(product);
 
-  card.append(imageWrap, info, footer);
+  link.append(imageWrap, info);
+  card.append(link, footer);
   productsSection.appendChild(card);
   cartList.appendChild(cartItem);
 

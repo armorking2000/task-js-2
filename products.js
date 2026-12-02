@@ -12,7 +12,7 @@ export const products = [
       "./assets/headphone/black-headphone-1.jpg",
       "./assets/headphone/black-headphone-2.jpg",
       "./assets/headphone/black-headphone-3.jpg",
-      "./assets/headphone/black-headphone-4.jpg",
+      "./assets/headphone/headphone.jpg",
     ],
     oldPrice: 65,
     rating: 4.5,
