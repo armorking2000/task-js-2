@@ -1,5 +1,5 @@
 import { products } from "./products.js";
-import { saveCart, loadCart, saveTab, loadTab } from "./storage.js";
+import { saveCart, replaceCart } from "./storage.js";
 
 // create header
 const header = document.createElement("header");
@@ -15,8 +15,17 @@ const logoEnd = document.createElement("span");
 logoEnd.textContent = "shop";
 logo.append(logoStart, logoEnd);
 
-const headerCart = document.createElement("div");
+const headerContainer = document.createElement("section");
+headerContainer.id = "header-container";
+
+const headerCart = document.createElement("a");
 headerCart.className = "header-cart";
+headerCart.href = "./cart.html";
+
+const headerCartIcon = document.createElement("img");
+headerCartIcon.className = "header-cart-icon";
+headerCartIcon.src = "./assets/icons/shopping-cart-01-svgrepo-com.svg";
+headerCartIcon.alt = "cart";
 
 const headerCartText = document.createElement("p");
 headerCartText.className = "header-cart-text";
@@ -25,9 +34,10 @@ headerCartText.textContent = "My Cart";
 const headerCartBadge = document.createElement("span");
 headerCartBadge.className = "cart-badge";
 headerCartBadge.textContent = "0";
-headerCart.append(headerCartText, headerCartBadge);
+headerCart.append(headerCartIcon, headerCartText, headerCartBadge);
+headerContainer.append(headerCart);
 
-header.append(logo, headerCart);
+header.append(logo, headerContainer);
 
 // create main
 const main = document.createElement("main");
@@ -47,69 +57,9 @@ productCount.textContent = `${products.length} products`;
 const productsSection = document.createElement("section");
 productsSection.id = "products";
 
-// create cart
-const cartSection = document.createElement("section");
-cartSection.id = "cart";
-
-const cartLabel = document.createElement("p");
-cartLabel.className = "cart-label";
-cartLabel.textContent = "YOUR PICKS";
-
-const cartTop = document.createElement("div");
-cartTop.className = "cart-top";
-
-const cartTitle = document.createElement("h2");
-cartTitle.textContent = "Shopping Cart ";
-const cartTitleCount = document.createElement("span");
-cartTitleCount.textContent = "(0)";
-cartTitle.appendChild(cartTitleCount);
-
-const clearButton = document.createElement("button");
-clearButton.className = "clear-btn";
-clearButton.textContent = "clear all";
-
-cartTop.append(clearButton, cartTitle);
-
-const emptyMessage = document.createElement("div");
-emptyMessage.className = "empty-message";
-
-const emptyIcon = document.createElement("img");
-emptyIcon.src = "./assets/icons/shopping-cart-01-svgrepo-com.svg";
-emptyIcon.alt = "shopping cart";
-emptyMessage.appendChild(emptyIcon);
-
-const cartList = document.createElement("div");
-cartList.className = "cart-list";
-
-const subtotalRow = document.createElement("div");
-subtotalRow.className = "subtotal-row";
-subtotalRow.hidden = true;
-
-const subtotalLabel = document.createElement("span");
-subtotalLabel.textContent = "subtotal";
-const subtotalValue = document.createElement("strong");
-subtotalValue.textContent = "$0";
-subtotalRow.append(subtotalLabel, subtotalValue);
-
-cartSection.append(cartLabel, cartTop, emptyMessage, cartList, subtotalRow);
-
-main.append(mainLabel, mainTitle, productCount, productsSection, cartSection);
+main.append(mainLabel, mainTitle, productCount, productsSection);
 document.body.append(header, main);
 
-// counter and price
-export function updateCart() {
-  let totalCount = 0;
-  let totalPrice = 0;
-  for (const p of products) {
-    totalCount += p.qty;
-    totalPrice += p.qty * p.price;
-  }
-  headerCartBadge.textContent = totalCount;
-  cartTitleCount.textContent = `(${totalCount})`;
-  subtotalValue.textContent = `$${totalPrice}`;
-  emptyMessage.hidden = totalCount > 0;
-  saveCart(products);
-}
 // create image
 function createImageWrap(product) {
   const imageWrap = document.createElement("div");
@@ -127,6 +77,12 @@ function createImageWrap(product) {
     imageWrap.appendChild(badge);
   }
   return imageWrap;
+}
+function updateCart() {
+  let totalCount = 0;
+  for (const p of products) totalCount += p.qty;
+  headerCartBadge.textContent = totalCount;
+  saveCart(products);
 }
 // card info
 function creatCardInfo(product) {
@@ -192,24 +148,6 @@ function createdCardFooter(product) {
     plus,
   };
 }
-// shopping card
-export function createdCardItem(product) {
-  const cartItem = document.createElement("div");
-  cartItem.className = "cart-item";
-  cartItem.hidden = true;
-
-  const cartItemName = document.createElement("span");
-  cartItemName.textContent = product.name;
-
-  const cartItemQty = document.createElement("span");
-  const cartItemPrice = document.createElement("span");
-
-  const removeButton = document.createElement("button");
-  removeButton.className = "remove-btn";
-  removeButton.textContent = "remove";
-  cartItem.append(cartItemName, cartItemPrice, removeButton);
-  return { cartItem, cartItemPrice, removeButton };
-}
 
 for (const product of products) {
   const card = document.createElement("section");
@@ -232,22 +170,17 @@ for (const product of products) {
     plusButton,
     plus,
   } = createdCardFooter(product);
-  const { cartItem, cartItemPrice, removeButton } = createdCardItem(product);
 
   link.append(imageWrap, info);
   card.append(link, footer);
   productsSection.appendChild(card);
-  cartList.appendChild(cartItem);
 
   // render
   function render() {
     const qty = product.qty;
-    const price = product.price;
-    addButton.hidden = qty > 0;
-    counter.hidden = qty === 0;
+    addButton.toggleAttribute("hidden", qty > 0);
+    counter.toggleAttribute("hidden", qty === 0);
     counterValue.textContent = qty;
-    cartItemPrice.textContent = `$${qty * price}`;
-    cartItem.hidden = qty === 0;
   }
   product.render = render;
 
@@ -271,20 +204,7 @@ for (const product of products) {
     render();
     updateCart();
   });
-
-  //remove button
-  removeButton.addEventListener("click", () => {
-    product.qty = 0;
-    render();
-    updateCart();
-  });
 }
-
-//clear all button
-clearButton.addEventListener("click", () => {
-  for (const p of products) {
-    p.qty = 0;
-    p.render();
-  }
-  updateCart();
-});
+replaceCart(products);
+for (const p of products) p.render();
+updateCart();
