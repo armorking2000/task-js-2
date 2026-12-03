@@ -21,7 +21,6 @@ cartTitle.textContent = "shopping cart";
 const clearButton = document.createElement("button");
 clearButton.className = "clear-btn";
 clearButton.textContent = "clear all";
-clearButton.toggleAttribute("hidden", products.qty === 0)
 //append cartTop
 cartTop.append(cartTitle, clearButton);
 
@@ -83,9 +82,6 @@ function mainItem(product) {
 }
 cartSection.append(cartLabel, cartTop, emptyMessage, cartList, subtotalRow);
 
-const backLink = document.createElement("a");
-backLink.className = "back-link";
-
 clearButton.addEventListener("click", () => {
   for (const p of products) {
     p.qty = 0;
@@ -107,5 +103,5 @@ function renderCart() {
   saveCart(products);
 }
 
-main.append(cartSection, backLink);
+main.append(cartSection);
 document.body.appendChild(main);

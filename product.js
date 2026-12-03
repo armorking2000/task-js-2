@@ -1,11 +1,5 @@
 import { products } from "./products.js";
-import {
-  saveCart,
-  loadCart,
-  replaceCart,
-  saveTab,
-  loadTab,
-} from "./storage.js";
+import { saveCart, replaceCart, saveTab, loadTab } from "./storage.js";
 replaceCart(products);
 
 // every product selected by "id"
@@ -26,15 +20,59 @@ headerContainer.id = "headerContainer";
 //create logo
 const logoStart = document.createElement("span");
 logoStart.textContent = "mini";
+logoStart.className = "logo-start";
 
 const logo = document.createElement("p");
+logo.className = "logo";
 
 const logoEnd = document.createElement("span");
 logoEnd.textContent = "shop";
+logoEnd.className = "logo-end";
 
 logo.append(logoStart, logoEnd);
-headerContainer.appendChild(logo);
+
+//create menu
+const menu = document.createElement("nav");
+menu.className = "menu";
+
+const menuHome = document.createElement("a");
+menuHome.className = "menu-link";
+menuHome.textContent = "Home";
+menuHome.href = "./index.html";
+
+const menuProducts = document.createElement("a");
+menuProducts.className = "menu-link";
+menuProducts.textContent = "Products";
+menuProducts.href = "./index.html";
+
+menu.append(menuHome, menuProducts);
+
+//create cart icon
+const headerCart = document.createElement("a");
+headerCart.className = "header-cart";
+headerCart.href = "./cart.html";
+
+const headerCartIcon = document.createElement("img");
+headerCartIcon.className = "header-cart-icon";
+headerCartIcon.src = "./assets/icons/shopping-cart-01-svgrepo-com.svg";
+headerCartIcon.alt = "cart";
+
+const headerCartBadge = document.createElement("span");
+headerCartBadge.className = "cart-badge";
+headerCartBadge.textContent = "0";
+
+headerCart.append(headerCartIcon, headerCartBadge);
+
+headerContainer.append(logo, menu, headerCart);
 header.appendChild(headerContainer);
+
+// badge update
+function updateBadge() {
+  let totalCount = 0;
+  for (const p of products) totalCount += p.qty;
+  headerCartBadge.textContent = totalCount;
+}
+updateBadge();
 
 //create navbar
 const nav = document.createElement("nav");
@@ -42,7 +80,7 @@ nav.className = "nav-bar";
 
 const home = document.createElement("a");
 home.className = "home";
-home.textContent = "HOME";
+home.textContent = "Home";
 home.href = "./index.html";
 
 const category = document.createElement("span");
@@ -92,6 +130,70 @@ const buttons = product.images.map((src, index) => {
 thumbs.append(...buttons);
 gallery.append(thumbs, images);
 
+//info (right side)
+const info = document.createElement("section");
+info.id = "info";
+
+const categoryPill = document.createElement("span");
+categoryPill.className = "category-pill";
+categoryPill.textContent = product.category;
+
+const title = document.createElement("h1");
+title.className = "title";
+title.textContent = product.name;
+
+//rating
+const stars = Math.round(product.rating);
+const rating = document.createElement("p");
+rating.className = "rating";
+rating.textContent = `${"★".repeat(stars)}${"☆".repeat(5 - stars)} (${product.reviews} reviews)`;
+
+//price
+const priceRow = document.createElement("div");
+priceRow.className = "price-row";
+
+const price = document.createElement("strong");
+price.className = "price";
+price.textContent = `$${product.price}`;
+priceRow.append(price);
+
+if (product.oldPrice) {
+  const oldPrice = document.createElement("s");
+  oldPrice.className = "old-price";
+  oldPrice.textContent = `$${product.oldPrice}`;
+
+  const percent = Math.round(
+    ((product.oldPrice - product.price) / product.oldPrice) * 100,
+  );
+  const discount = document.createElement("span");
+  discount.className = "discount";
+  discount.textContent = `-${percent}%`;
+
+  priceRow.append(oldPrice, discount);
+}
+
+const shortDescription = document.createElement("p");
+shortDescription.className = "short-description";
+shortDescription.textContent = product.description;
+
+//stock
+const stockRow = document.createElement("div");
+stockRow.className = "stock-row";
+
+const stock = document.createElement("span");
+if (product.inStock) {
+  stock.className = "in-stock";
+  stock.textContent = "✔ In Stock";
+} else {
+  stock.className = "out-stock";
+  stock.textContent = "Out of Stock";
+}
+
+const shipping = document.createElement("span");
+shipping.textContent = "Free shipping on orders over $50";
+
+stockRow.append(stock, shipping);
+
 //create quantity
 let quantity;
 if (product.qty > 0) {
@@ -100,8 +202,8 @@ if (product.qty > 0) {
   quantity = 1;
 }
 
-const action = document.createElement("section");
-action.className = "action";
+const buyRow = document.createElement("div");
+buyRow.className = "buy-row";
 
 const quantityBox = document.createElement("div");
 quantityBox.className = "quantity-box";
@@ -126,7 +228,6 @@ plusImg.alt = "plus";
 minus.append(minusImg);
 plus.append(plusImg);
 quantityBox.append(minus, number, plus);
-action.append(quantityBox);
 
 minus.addEventListener("click", () => {
   if (quantity > 1) {
@@ -140,25 +241,70 @@ plus.addEventListener("click", () => {
   number.textContent = quantity;
 });
 
-main.append(gallery, action);
+//add to cart button
+const addButton = document.createElement("button");
+addButton.className = "add-to-cart";
+addButton.textContent = "Add to Cart";
+addButton.disabled = !product.inStock;
+
+addButton.addEventListener("click", () => {
+  product.qty = quantity;
+  saveCart(products);
+  updateBadge();
+  addButton.textContent = "Added ✓";
+});
+
+const heartButton = document.createElement("button");
+heartButton.className = "heart-btn";
+heartButton.textContent = "♡";
+
+buyRow.append(quantityBox, addButton, heartButton);
+
+//features (four boxes)
+const features = document.createElement("div");
+features.className = "features";
+
+const featureItems = product.features.map((text) => {
+  const feature = document.createElement("div");
+  feature.className = "feature";
+  feature.textContent = text;
+  return feature;
+});
+features.append(...featureItems);
+
+info.append(
+  categoryPill,
+  title,
+  rating,
+  priceRow,
+  shortDescription,
+  stockRow,
+  buyRow,
+  features,
+);
+
+main.append(gallery, info);
 
 //create footer (tabs)
 const footer = document.createElement("footer");
+
+const tabsWrap = document.createElement("section");
+tabsWrap.id = "tabs-wrap";
 
 const containerBox = document.createElement("section");
 containerBox.id = "container-box";
 
 const descriptBox = document.createElement("button");
-descriptBox.className = "descript-box";
+descriptBox.className = "tab-btn";
 descriptBox.textContent = "Description";
 
 const specificBox = document.createElement("button");
-specificBox.className = "specific-box";
+specificBox.className = "tab-btn";
 specificBox.textContent = "Specifications";
 
 const review = document.createElement("button");
-review.className = "review";
-review.textContent = "Reviews";
+review.className = "tab-btn";
+review.textContent = `Reviews (${product.reviews})`;
 
 const tabContent = document.createElement("section");
 tabContent.className = "tab-content";
@@ -187,8 +333,9 @@ review.addEventListener("click", () => {
 });
 
 const tab = [descriptBox, specificBox, review];
-tab.forEach((result) => {
+tab.forEach((result, index) => {
   result.addEventListener("click", () => {
+    saveTab(index);
     tab.forEach((t) => {
       t.classList.toggle("selected", t === result);
     });
@@ -196,5 +343,26 @@ tab.forEach((result) => {
 });
 
 containerBox.append(descriptBox, specificBox, review);
-footer.append(containerBox, tabContent);
+tabsWrap.append(containerBox, tabContent);
+
+//what's in the box
+const boxCard = document.createElement("aside");
+boxCard.className = "box-card";
+
+const boxTitle = document.createElement("h3");
+boxTitle.textContent = "What's in the Box?";
+
+const boxList = document.createElement("ul");
+const boxItems = product.box.map((text) => {
+  const li = document.createElement("li");
+  li.textContent = text;
+  return li;
+});
+boxList.append(...boxItems);
+
+boxCard.append(boxTitle, boxList);
+
+footer.append(tabsWrap, boxCard);
+
 document.body.append(header, nav, main, footer);
+tab[loadTab()].click();
