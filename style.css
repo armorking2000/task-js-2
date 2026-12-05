@@ -32,24 +32,33 @@ header {
   align-items: center;
 }
 /* headerCart(a) */
-.header-cart{
+.header-cart {
+  position: relative;
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.header-cart-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 2rem;
-  text-decoration: none;
-  color: #3d5f4b;
-}
-/* headerIcon */
-.header-cart-icon {
-  width: 24px !important;
-  height: 24px !important;
-}
-.cart-badge {
-  background: #2f4a3a;
-  color: white;
-  border-radius: 50%;
-  padding: 3px 8px;
-  font-size: 12px;
+  justify-content: center;
+  background: #e53935;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
 }
 
 /* main */

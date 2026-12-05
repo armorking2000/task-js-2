@@ -27,14 +27,11 @@ headerCartIcon.className = "header-cart-icon";
 headerCartIcon.src = "./assets/icons/shopping-cart-01-svgrepo-com.svg";
 headerCartIcon.alt = "cart";
 
-const headerCartText = document.createElement("p");
-headerCartText.className = "header-cart-text";
-headerCartText.textContent = "My Cart";
 
 const headerCartBadge = document.createElement("span");
 headerCartBadge.className = "cart-badge";
 headerCartBadge.textContent = "0";
-headerCart.append(headerCartIcon, headerCartText, headerCartBadge);
+headerCart.append(headerCartIcon, headerCartBadge);
 headerContainer.append(headerCart);
 
 header.append(logo, headerContainer);
@@ -84,6 +81,7 @@ function updateCart() {
   headerCartBadge.textContent = totalCount;
   saveCart(products);
 }
+updateCart()
 // card info
 function creatCardInfo(product) {
   const info = document.createElement("div");
@@ -104,8 +102,8 @@ function creatCardInfo(product) {
 
 //create
 function createdCardFooter(product) {
-  const footer = document.createElement("div");
-  footer.className = "footer";
+  const cartCounter = document.createElement("section");
+  cartCounter.className = "footer";
 
   const price = document.createElement("p");
   price.textContent = `$${product.price}`;
@@ -136,9 +134,9 @@ function createdCardFooter(product) {
   plusButton.appendChild(plus);
 
   counter.append(minusButton, counterValue, plusButton);
-  footer.append(price, addButton, counter);
+  cartCounter.append(price, addButton, counter);
   return {
-    footer,
+    cartCounter,
     addButton,
     counter,
     minusButton,
@@ -161,7 +159,7 @@ for (const product of products) {
   const info = creatCardInfo(product);
 
   const {
-    footer,
+    cartCounter,
     addButton,
     counter,
     minusButton,
@@ -172,7 +170,7 @@ for (const product of products) {
   } = createdCardFooter(product);
 
   link.append(imageWrap, info);
-  card.append(link, footer);
+  card.append(link, cartCounter);
   productsSection.appendChild(card);
 
   // render
@@ -205,6 +203,8 @@ for (const product of products) {
     updateCart();
   });
 }
-replaceCart(products);
-for (const p of products) p.render();
-updateCart();
+window.addEventListener("pageshow", () => {
+  replaceCart(products);
+  for(const p of products) p.render()
+  updateCart();
+});

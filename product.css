@@ -15,9 +15,11 @@
 }
 .menu {
   display: flex;
+  align-items: center;
   gap: 32px;
 }
 .menu-link {
+  text-decoration: none;
   color: #222;
   text-decoration: none;
   font-weight: 500;
@@ -25,16 +27,41 @@
 .menu-link:hover {
   color: var(--accent);
 }
+/* header-cart position(relative, absolute) */
+.header-cart {
+  position: relative;
+  display: inline-flex;
+  text-decoration: none;
+}
+
 .header-cart-icon {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e53935;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
 }
 
 /* مسیر */
 .nav-bar {
-  max-width: 1036px;
-  margin: 16px auto 24px;
-  font-size: 14px;
+  max-width: 64.75rem;
+  margin: 1rem auto 1.5rem;
+  font-size: 0.875rem;
   color: #777;
 }
 .nav-bar .home {

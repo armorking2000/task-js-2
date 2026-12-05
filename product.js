@@ -106,24 +106,27 @@ images.className = "images";
 images.src = product.images[0];
 images.alt = product.name;
 
+let setThumb;
+
 const buttons = product.images.map((src, index) => {
   const thumb = document.createElement("button");
   thumb.className = "thumb";
 
-  const thumbImg = document.createElement("img");
-  thumbImg.src = src;
-  thumbImg.alt = product.name;
-  thumb.append(thumbImg);
-
-  thumb.classList.toggle("selected", index === 0);
+  const thumbImages = document.createElement("img");
+  thumbImages.src = src;
+  thumbImages.alt = product.name;
+  thumb.append(thumbImages);
+  if (index===0) {
+    thumb.classList.add("selected")
+    setThumb = thumb;
+  }
 
   thumb.addEventListener("click", () => {
     images.src = src;
-    buttons.forEach((button) => {
-      button.classList.toggle("selected", button === thumb);
-    });
+    setThumb.classList.remove("selected")
+    thumb.classList.add("selected")
+    setThumb = thumb
   });
-
   return thumb;
 });
 
@@ -189,10 +192,10 @@ if (product.inStock) {
   stock.textContent = "Out of Stock";
 }
 
-const shipping = document.createElement("span");
-shipping.textContent = "Free shipping on orders over $50";
+const shopping = document.createElement("span");
+shopping.textContent = "Free shipping on orders over $50";
 
-stockRow.append(stock, shipping);
+stockRow.append(stock, shopping);
 
 //create quantity
 let quantity;
@@ -230,7 +233,7 @@ plus.append(plusImg);
 quantityBox.append(minus, number, plus);
 
 minus.addEventListener("click", () => {
-  if (quantity > 1) {
+  if (quantity > 0) {
     quantity--;
     number.textContent = quantity;
   }
@@ -245,20 +248,29 @@ plus.addEventListener("click", () => {
 const addButton = document.createElement("button");
 addButton.className = "add-to-cart";
 addButton.textContent = "Add to Cart";
-addButton.disabled = !product.inStock;
+if (!product.inStock) {
+  addButton.disabled = true;
+}
 
 addButton.addEventListener("click", () => {
   product.qty = quantity;
   saveCart(products);
   updateBadge();
-  addButton.textContent = "Added ✓";
+  addButton.textContent = "Added";
 });
 
-const heartButton = document.createElement("button");
-heartButton.className = "heart-btn";
-heartButton.textContent = "♡";
+function updateButton() {
+  if (product.qty > 0) {
+    quantity = product.qty;
+    addButton.textContent = "Added";
+  } else {
+    quantity = 1;
+    addButton.textContent = "Add to Cart";
+  }
+  number.textContent = quantity;
+}
 
-buyRow.append(quantityBox, addButton, heartButton);
+buyRow.append(quantityBox, addButton);
 
 //features (four boxes)
 const features = document.createElement("div");
@@ -345,7 +357,7 @@ tab.forEach((result, index) => {
 containerBox.append(descriptBox, specificBox, review);
 tabsWrap.append(containerBox, tabContent);
 
-//what's in the box
+//what's in the box(aside)
 const boxCard = document.createElement("aside");
 boxCard.className = "box-card";
 
@@ -366,3 +378,8 @@ footer.append(tabsWrap, boxCard);
 
 document.body.append(header, nav, main, footer);
 tab[loadTab()].click();
+window.addEventListener("pageshow", () => {
+  replaceCart(products);
+  updateBadge();
+  updateButton()
+});
