@@ -1,5 +1,11 @@
 import { products } from "./products.js";
-import { saveCart, replaceCart, saveTab, loadTab } from "./storage.js";
+import {
+  saveCart,
+  replaceCart,
+  saveTab,
+  loadTab,
+  loadCart,
+} from "./storage.js";
 replaceCart(products);
 
 // every product selected by "id"
@@ -68,9 +74,7 @@ header.appendChild(headerContainer);
 
 // badge update
 function updateBadge() {
-  let totalCount = 0;
-  for (const p of products) totalCount += p.qty;
-  headerCartBadge.textContent = totalCount;
+  headerCartBadge.textContent = loadCart().length;
 }
 updateBadge();
 
@@ -116,16 +120,16 @@ const buttons = product.images.map((src, index) => {
   thumbImages.src = src;
   thumbImages.alt = product.name;
   thumb.append(thumbImages);
-  if (index===0) {
-    thumb.classList.add("selected")
+  if (index === 0) {
+    thumb.classList.add("selected");
     setThumb = thumb;
   }
 
   thumb.addEventListener("click", () => {
     images.src = src;
-    setThumb.classList.remove("selected")
-    thumb.classList.add("selected")
-    setThumb = thumb
+    setThumb.classList.remove("selected");
+    thumb.classList.add("selected");
+    setThumb = thumb;
   });
   return thumb;
 });
@@ -197,14 +201,6 @@ shopping.textContent = "Free shipping on orders over $50";
 
 stockRow.append(stock, shopping);
 
-//create quantity
-let quantity;
-if (product.qty > 0) {
-  quantity = product.qty;
-} else {
-  quantity = 1;
-}
-
 const buyRow = document.createElement("div");
 buyRow.className = "buy-row";
 
@@ -219,7 +215,7 @@ minusImg.src = "./assets/icons/minus.svg";
 minusImg.alt = "minus";
 
 const number = document.createElement("span");
-number.textContent = quantity;
+number.textContent = product.qty;
 
 const plus = document.createElement("button");
 plus.className = "plus-btn";
@@ -233,44 +229,28 @@ plus.append(plusImg);
 quantityBox.append(minus, number, plus);
 
 minus.addEventListener("click", () => {
-  if (quantity > 0) {
-    quantity--;
-    number.textContent = quantity;
+  if (product.qty > 0) {
+    product.qty--
+    number.textContent = product.qty;
+    saveCart(products);
+    updateBadge();
   }
 });
 
 plus.addEventListener("click", () => {
-  quantity++;
-  number.textContent = quantity;
-});
-
-//add to cart button
-const addButton = document.createElement("button");
-addButton.className = "add-to-cart";
-addButton.textContent = "Add to Cart";
-if (!product.inStock) {
-  addButton.disabled = true;
-}
-
-addButton.addEventListener("click", () => {
-  product.qty = quantity;
+  product.qty++
+  number.textContent = product.qty;
   saveCart(products);
   updateBadge();
-  addButton.textContent = "Added";
 });
 
-function updateButton() {
-  if (product.qty > 0) {
-    quantity = product.qty;
-    addButton.textContent = "Added";
-  } else {
-    quantity = 1;
-    addButton.textContent = "Add to Cart";
-  }
-  number.textContent = quantity;
+//inShock
+
+if (!product.inStock) {
+  product.inStock.disabled = true;
 }
 
-buyRow.append(quantityBox, addButton);
+buyRow.append(quantityBox);
 
 //features (four boxes)
 const features = document.createElement("div");
@@ -379,7 +359,7 @@ footer.append(tabsWrap, boxCard);
 document.body.append(header, nav, main, footer);
 tab[loadTab()].click();
 window.addEventListener("pageshow", () => {
+  number.textContent = product.qty
   replaceCart(products);
   updateBadge();
-  updateButton()
 });

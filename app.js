@@ -1,5 +1,5 @@
 import { products } from "./products.js";
-import { saveCart, replaceCart } from "./storage.js";
+import { saveCart, replaceCart, loadCart } from "./storage.js";
 
 // create header
 const header = document.createElement("header");
@@ -76,12 +76,9 @@ function createImageWrap(product) {
   return imageWrap;
 }
 function updateCart() {
-  let totalCount = 0;
-  for (const p of products) totalCount += p.qty;
-  headerCartBadge.textContent = totalCount;
-  saveCart(products);
+  saveCart(products)
+  headerCartBadge.textContent = loadCart().length;
 }
-updateCart()
 // card info
 function creatCardInfo(product) {
   const info = document.createElement("div");
@@ -191,20 +188,20 @@ for (const product of products) {
 
   //minus button
   minusButton.addEventListener("click", () => {
-    product.qty--;
+    product.qty--
     render();
-    updateCart();
+    updateCart()
   });
 
   //plus button
   plusButton.addEventListener("click", () => {
-    product.qty++;
+    product.qty++
     render();
-    updateCart();
+    updateCart()
   });
 }
 window.addEventListener("pageshow", () => {
   replaceCart(products);
   for(const p of products) p.render()
-  updateCart();
+    updateCart()
 });
