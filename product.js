@@ -1,11 +1,5 @@
 import { products } from "./products.js";
-import {
-  saveCart,
-  replaceCart,
-  saveTab,
-  loadTab,
-  loadCart,
-} from "./storage.js";
+import { saveCart, replaceCart, loadCart } from "./storage.js";
 replaceCart(products);
 
 // every product selected by "id"
@@ -230,7 +224,7 @@ quantityBox.append(minus, number, plus);
 
 minus.addEventListener("click", () => {
   if (product.qty > 0) {
-    product.qty--
+    product.qty--;
     number.textContent = product.qty;
     saveCart(products);
     updateBadge();
@@ -238,7 +232,7 @@ minus.addEventListener("click", () => {
 });
 
 plus.addEventListener("click", () => {
-  product.qty++
+  product.qty++;
   number.textContent = product.qty;
   saveCart(products);
   updateBadge();
@@ -282,6 +276,13 @@ const footer = document.createElement("footer");
 
 const tabsWrap = document.createElement("section");
 tabsWrap.id = "tabs-wrap";
+
+function saveTab(index) {
+  localStorage.setItem("description", index);
+}
+function loadTab() {
+  return Number(localStorage.getItem("description")) || 0;
+}
 
 const containerBox = document.createElement("section");
 containerBox.id = "container-box";
@@ -359,7 +360,7 @@ footer.append(tabsWrap, boxCard);
 document.body.append(header, nav, main, footer);
 tab[loadTab()].click();
 window.addEventListener("pageshow", () => {
-  number.textContent = product.qty
+  number.textContent = product.qty;
   replaceCart(products);
   updateBadge();
 });
