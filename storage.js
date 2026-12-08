@@ -1,20 +1,18 @@
-const KEY = "cart";
-
 export function saveCart(products) {
   const card = products
     .map(({ id, qty }) => ({ qty, id }))
     .filter((p) => p.qty);
 
   if (card.length === 0) {
-    localStorage.removeItem(KEY);
+    localStorage.removeItem("KEY");
   } else {
-    localStorage.setItem(KEY, JSON.stringify(card));
+    localStorage.setItem("KEY", JSON.stringify(card));
   }
 }
 
 export function loadCart() {
   try {
-    const saved = localStorage.getItem(KEY);
+    const saved = localStorage.getItem("KEY");
     return saved ? JSON.parse(saved) : [];
   } catch {
     return [];
