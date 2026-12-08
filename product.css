@@ -238,9 +238,8 @@ main {
   font-size: 22px;
   cursor: pointer;
 }
-
-/* چهار کادر ویژگی */
-.features {
+/* features (four boxes) */
+.features { 
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
@@ -254,7 +253,7 @@ main {
   font-size: 13px;
 }
 
-/* پایین صفحه */
+/* footer */
 footer {
   max-width: 1036px;
   margin: 48px auto;
@@ -306,7 +305,6 @@ footer {
   line-height: 1.8;
 }
 
-/* موبایل */
 @media (max-width: 800px) {
   main,
   footer {

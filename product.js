@@ -277,11 +277,14 @@ const footer = document.createElement("footer");
 const tabsWrap = document.createElement("section");
 tabsWrap.id = "tabs-wrap";
 
+const params = new URLSearchParams(location.search)
+
 function saveTab(index) {
-  localStorage.setItem("description", index);
+  params.set("tab" , index)
+  history.replaceState(null, "" , "?" + params.toString())
 }
 function loadTab() {
-  return Number(localStorage.getItem("description")) || 0;
+  return Number(params.get("tab")) || 0;
 }
 
 const containerBox = document.createElement("section");
