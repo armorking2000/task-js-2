@@ -5,7 +5,7 @@ export const products = [
     category: "AUDIO",
     name: "Wireless Headphones",
     description: "Rich sound, all-day comfort.",
-    price: 170,
+    price: 270,
     image: "../assets/headphone/headphone.jpg",
     qty: 0,
     images: [
