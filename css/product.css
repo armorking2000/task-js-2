@@ -225,7 +225,6 @@ footer {
 .tabContent {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
   gap: 2rem;
 }
 #tabContainer {
@@ -234,10 +233,6 @@ footer {
 }
 .boxWrap {
   text-align: right;
-}
-footer h2 {
-  margin: 0;
-  color: #2f4538;
 }
 .box {
   display: flex;
@@ -248,4 +243,8 @@ footer h2 {
   padding: 0;
   list-style: none;
   color: #444;
+}
+footer h2 {
+  margin: 0;
+  color: #2f4538;
 }
