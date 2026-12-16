@@ -16,6 +16,7 @@ const tabContainer = document.querySelector("#tabContainer");
 const descriptBox = document.querySelector(".descriptBox");
 const specificBox = document.querySelector(".specificBox");
 const reviewsBox = document.querySelector(".reviewsBox");
+const addBtn = document.querySelector(".addBtn");
 function saveCard() {
   const card = products
     .map(({ id, qty }) => ({ id, qty }))
@@ -82,11 +83,6 @@ const thumbs = product.images.map((src, index) => {
 });
 buttons.append(...thumbs);
 gallery.append(buttons, images);
-let quantity = 0;
-loadCard().forEach((item) => {
-  quantity = quantity + item.qty;
-  counter.textContent = quantity;
-});
 const giftName = document.createElement("h1");
 giftName.className = "giftName";
 giftName.textContent = product.name;
@@ -126,12 +122,30 @@ function showTotal() {
 }
 showTotal();
 number.textContent = product.qty;
+function showButtons() {
+  number.textContent = product.qty;
+  if (product.qty === 0) {
+    counterContainer.hidden = true;
+    addBtn.hidden = false;
+  } else {
+    counterContainer.hidden = false;
+    addBtn.hidden = true;
+  }
+}
+showButtons();
+addBtn.addEventListener("click", () => {
+  product.qty = 1;
+  saveCard();
+  showTotal();
+  showButtons();
+});
 minusButton.addEventListener("click", () => {
   if (product.qty > 0) {
     product.qty--;
     number.textContent = product.qty;
     saveCard();
     showTotal();
+    showButtons();
   }
 });
 plusButton.addEventListener("click", () => {
@@ -139,6 +153,7 @@ plusButton.addEventListener("click", () => {
   number.textContent = product.qty;
   saveCard();
   showTotal();
+  showButtons();
 });
 const params = new URLSearchParams(location.search);
 function saveTab(index) {
