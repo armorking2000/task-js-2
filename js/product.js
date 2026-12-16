@@ -17,6 +17,7 @@ const descriptBox = document.querySelector(".descriptBox");
 const specificBox = document.querySelector(".specificBox");
 const reviewsBox = document.querySelector(".reviewsBox");
 const addBtn = document.querySelector(".addBtn");
+const box = document.querySelector(".box");
 function saveCard() {
   const card = products
     .map(({ id, qty }) => ({ id, qty }))
@@ -194,6 +195,14 @@ tab.forEach((result, index) => {
   });
 });
 tab[loadTab()].click();
+const boxTitle = document.createElement("h2");
+boxTitle.textContent = "what's in the box";
+box.before(boxTitle);
+product.box.forEach((item) => {
+  const li = document.createElement("li");
+  li.textContent = item;
+  box.append(li);
+});
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) {
     location.reload();
