@@ -107,7 +107,7 @@ if (product.oldPrice) {
   );
   const discount = document.createElement("span");
   discount.className = "discount";
-  discount.textContent = `-${percent}%`;
+  discount.textContent = `${percent}%`;
   mainContainer2.append(price, oldPrice, discount);
 }
 mainText.textContent = product.longDescription;
@@ -124,7 +124,7 @@ function showTotal() {
   });
   counter.textContent = total;
 }
-showTotal()
+showTotal();
 number.textContent = product.qty;
 minusButton.addEventListener("click", () => {
   if (product.qty > 0) {

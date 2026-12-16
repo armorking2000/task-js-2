@@ -167,25 +167,25 @@ main {
   border-radius: 0.625rem;
   background-color: darkkhaki;
 }
-.counterContainer{
+.counterContainer {
   margin-top: 2rem;
 }
 .minusButton,
-.plusButton{
-    border-radius: 1rem;
-    cursor: pointer;
-    border: 1.5px solid #000;
+.plusButton {
+  border-radius: 1rem;
+  cursor: pointer;
+  border: 1.5px solid #000;
 }
-.minusButton img{
+.minusButton img {
   width: 1.5rem;
   height: 1.5rem;
 }
-.number{
+.number {
   width: 1rem;
   height: 1rem;
   font-size: 0.8rem;
 }
-.plusButton img{
+.plusButton img {
   width: 1.5rem;
   height: 1.5rem;
 }
@@ -195,7 +195,7 @@ footer {
   padding: 0 2rem;
 }
 #quantyBox {
-  display: inline-flex ;
+  display: inline-flex;
   gap: 1rem;
   border-bottom: 1px solid #e8e4e0;
   margin-bottom: 1rem;

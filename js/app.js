@@ -10,7 +10,7 @@ const accessories = document.querySelector(".accessories");
 const lifestyle = document.querySelector(".lifestyle");
 productsCount.textContent = `${products.length} products`;
 
-function saveCard(products) {
+function saveCard() {
   const key = products.map(({ id, qty }) => ({ id, qty })).filter((p) => p.qty);
   if (key.length === 0) {
     localStorage.removeItem("key");
@@ -26,7 +26,7 @@ function loadCard() {
     return [];
   }
 }
-function replaceCard(products) {
+function replaceCard() {
   products.forEach((p) => {
     p.qty = 0;
   });
@@ -37,7 +37,7 @@ function replaceCard(products) {
     }
   });
 }
-replaceCard(products);
+replaceCard();
 // create cards
 function showProducts(list) {
   cardContainer.textContent = "";
@@ -89,8 +89,8 @@ function showProducts(list) {
     plusButton.className = "plus-button";
     minus.className = "minus";
     plus.className = "plus";
-    minus.src = "./assets/icons/minus.svg";
-    plus.src = "./assets/icons/plus.svg";
+    minus.src = "../assets/icons/minus.svg";
+    plus.src = "../assets/icons/plus.svg";
     minusButton.appendChild(minus);
     plusButton.appendChild(plus);
     quantityBox.append(minusButton, quantity, plusButton);
@@ -102,19 +102,19 @@ function showProducts(list) {
     }
     addButton.addEventListener("click", () => {
       p.qty = 1;
-      saveCard(products);
+      saveCard();
       render();
     });
     plusButton.addEventListener("click", () => {
       p.qty++;
-      saveCard(products);
+      saveCard();
       render();
     });
     minusButton.addEventListener("click", () => {
       if (p.qty > 0) {
         p.qty--;
       }
-      saveCard(products);
+      saveCard();
       render();
     });
     render();

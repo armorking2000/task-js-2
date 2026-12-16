@@ -208,7 +208,7 @@ header {
   display: flex;
   flex-wrap: nowrap;
   width: 100%;
-  max-width: 72rem;
+  max-width: 50rem;
   justify-content: space-between;
   align-items: center;
   gap: clamp(0.4rem, 1.5vw, 1rem);

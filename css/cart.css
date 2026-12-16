@@ -78,7 +78,9 @@ main {
   background-color: white;
   color: #e53935;
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 .remove-button:hover {
   background-color: #e53935;
