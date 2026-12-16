@@ -1,0 +1,100 @@
+body {
+  background-color: #f8f5f2;
+  font-family: Arial, sans-serif;
+  color: #1a1a1a;
+  margin: 0;
+}
+header {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background-color: white;
+  border-bottom: 1px solid #e8e4e0;
+}
+.headerLogo {
+  margin: 0;
+  color: #2f4538;
+  font-size: 1.7rem;
+  font-weight: bold;
+}
+.logoSpan {
+  color: #7a9a6b;
+  font-size: 1.7rem;
+}
+main {
+  max-width: 50rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+.cardLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(47, 69, 56, 0.08);
+}
+.cardLabel[hidden] {
+  display: none;
+}
+.totalPrice {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #2f4538;
+}
+.totalPrice::after {
+  content: "$";
+}
+.clearButton {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.6rem;
+  background-color: #e53935;
+  color: white;
+  cursor: pointer;
+}
+#cardContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 4rem 5rem auto;
+  align-items: center;
+  gap: 1rem;
+  background-color: white;
+  padding: 1rem 1.5rem;
+  border: 1px solid #ece7e2;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(47, 69, 56, 0.08);
+}
+.remove-button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #e53935;
+  border-radius: 0.6rem;
+  background-color: white;
+  color: #e53935;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.remove-button:hover {
+  background-color: #e53935;
+  color: white;
+}
+.iconShop {
+  display: flex;
+  justify-content: center;
+  margin-top: 4rem;
+}
+.iconShop[hidden] {
+  display: none;
+}
+.iconShop img {
+  width: 8rem;
+  opacity: 0.4;
+}

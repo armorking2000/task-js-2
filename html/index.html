@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script type="module" src="../js/products.js"></script>
+    <script type="module" src="../js/app.js"></script>
+    <title>shopping cart</title>
+  </head>
+  <body>
+    <header>
+      <p class="logo"><span class="logoStart">mini</span>shop</p>
+      <a class="iconContainer" href="cart.html">
+        <img
+          class="iconImage"
+          src="../assets/icons/shopping-cart-01-svgrepo-com.svg"
+          alt="shopping-cart"
+        />
+        <span class="iconConunter">0$</span>
+      </a>
+    </header>
+    <main>
+      <section id="container">
+        <p class="title">CURATED FOR YOU</p>
+        <h1 class="label">shopping the collection</h1>
+        <span class="products"></span>
+      </section>
+      <section id="filterProduct">
+        <input id="inputSearch" type="search" placeholder="searching..." />
+        <div class="line"></div>
+        <div class="categoryContainer">
+          <button class="all">All</button>
+          <button class="audio">Audio</button>
+          <button class="footwear">Footwear</button>
+          <button class="accessories">Accessories</button>
+          <button class="lifestyle">Lifestyle</button>
+        </div>
+      </section>
+      <section id="cardContainer"></section>
+    </main>
+  </body>
+</html>
