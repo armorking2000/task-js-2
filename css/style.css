@@ -103,7 +103,7 @@ header {
   overflow: hidden;
   width: fit-content;
   position: relative;
-  aspect-ratio: 4 / 4;
+  aspect-ratio: 1 / 1;
 }
 .image {
   display: block;
@@ -208,10 +208,10 @@ header {
   display: flex;
   flex-wrap: nowrap;
   width: 100%;
-  max-width: 50rem;
+  max-width: 60rem;
   justify-content: space-between;
   align-items: center;
-  gap: clamp(0.4rem, 1.5vw, 1rem);
+  gap: clamp(0.4rem, 1.5vw, 1.1rem);
   margin: 0 auto 2rem;
   padding: 0 1rem;
   box-sizing: border-box;
@@ -256,7 +256,7 @@ header {
 }
 @media (max-width: 992px) {
   #cardContainer {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 @media (max-width: 720px) {

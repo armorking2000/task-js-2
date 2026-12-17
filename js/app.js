@@ -2,7 +2,7 @@ import { products } from "./products.js";
 const Conunter = document.querySelector(".iconConunter");
 const cardContainer = document.querySelector("#cardContainer");
 const productsCount = document.querySelector(".products");
-const inputSearch = document.getElementById("inputSearch");
+const inputSearch = document.querySelector("input");
 const all = document.querySelector(".all");
 const audio = document.querySelector(".audio");
 const footwear = document.querySelector(".footwear");
@@ -12,6 +12,7 @@ productsCount.textContent = `${products.length} products`;
 
 function saveCard() {
   const key = products.map(({ id, qty }) => ({ id, qty })).filter((p) => p.qty);
+  Conunter.textContent = key.length
   if (key.length === 0) {
     localStorage.removeItem("key");
   } else {
@@ -38,6 +39,7 @@ function replaceCard() {
   });
 }
 replaceCard();
+Conunter.textContent = loadCard().length;
 // create cards
 function showProducts(list) {
   cardContainer.textContent = "";
@@ -98,7 +100,6 @@ function showProducts(list) {
       quantity.textContent = p.qty;
       addButton.hidden = p.qty > 0;
       quantityBox.hidden = p.qty === 0;
-      Conunter.textContent = loadCard().length;
     }
     addButton.addEventListener("click", () => {
       p.qty = 1;
@@ -151,10 +152,10 @@ lifestyle.addEventListener("click", () => {
   showProducts(result);
 });
 inputSearch.addEventListener("input", () => {
-  const text = inputSearch.value.toLowerCase();
+  const text = inputSearch.value.toLowerCase()
   const result = products.filter((p) => {
-    return p.name.toLowerCase().includes(text);
-  });
+  return p.name.toLowerCase().includes(text);
+});
   showProducts(result);
 });
 window.addEventListener("pageshow", (event) => {
